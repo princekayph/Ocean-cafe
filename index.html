@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ocean Cafe - Fresh Coastal Dining</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="nav-container">
+            <a href="#" class="logo">🌊 Ocean Cafe</a>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#menu">Menu</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#location">Location</a></li>
+                </ul>
+            </nav>
+            <div class="cart-icon" onclick="toggleCart()">
+                <i class="fas fa-shopping-cart"></i>
+                <span class="cart-count" id="cartCount">0</span>
+            </div>
+            <button class="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>Fresh Coastal Dining</h1>
+            <p>Experience the taste of the ocean with our fresh seafood, specialty drinks, and coastal favorites. Made with love, served with a view.</p>
+            <div class="cta-buttons">
+                <a href="#menu" class="btn btn-primary">Order Online</a>
+                <a href="#about" class="btn btn-secondary">Our Story</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Menu Section -->
+        <section id="menu" class="section">
+            <h2 class="section-title">Our Menu</h2>
+            
+            <div class="search-container">
+                <input type="text" class="search-input" id="searchInput" placeholder="Search menu items...">
+            </div>
+
+            <div class="menu-filters">
+                <button class="filter-btn active" data-category="all">All Items</button>
+                <button class="filter-btn" data-category="breakfast">Breakfast</button>
+                <button class="filter-btn" data-category="lunch">Lunch</button>
+                <button class="filter-btn" data-category="seafood">Seafood</button>
+                <button class="filter-btn" data-category="drinks">Drinks</button>
+                <button class="filter-btn" data-category="desserts">Desserts</button>
+            </div>
+
+            <div class="menu-grid" id="menuGrid">
+                <!-- Menu items will be populated by JavaScript -->
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="section">
+            <h2 class="section-title">About Ocean Cafe</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <p>Nestled along the beautiful coastline, Ocean Cafe has been serving fresh, locally-sourced seafood and coastal favorites since 2015. Our passion for quality ingredients and ocean-to-table dining creates an unforgettable experience for every guest.</p>
+                    
+                    <p>From our famous fish tacos to our signature sunset smoothies, every dish tells the story of our coastal heritage. We work closely with local fishermen and farmers to ensure the freshest ingredients make it to your table.</p>
+                    
+                    <p>Whether you're a tourist discovering our hidden gem or a local regular, we welcome you to taste the essence of coastal living at Ocean Cafe.</p>
+                </div>
+                <div class="about-image">
+                    🏖️
+                </div>
+            </div>
+        </section>
+
+        <!-- Location Section -->
+        <section id="location" class="section">
+            <h2 class="section-title">Visit Us</h2>
+            <div class="location-content">
+                <div class="location-info">
+                    <h3><i class="fas fa-map-marker-alt"></i> Address</h3>
+                    <p>123 Coastal Highway<br>Seaside, CA 93955</p>
+                    
+                    <h3><i class="fas fa-clock"></i> Hours</h3>
+                    <p>Monday - Thursday: 7:00 AM - 9:00 PM</p>
+                    <p>Friday - Sunday: 7:00 AM - 10:00 PM</p>
+                    
+                    <h3><i class="fas fa-phone"></i> Contact</h3>
+                    <p>Phone: (831) 555-OCEAN</p>
+                    <p>Email: hello@oceancafe.com</p>
+                </div>
+                <div class="map-placeholder">
+                    <i class="fas fa-map"></i>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Cart Modal -->
+    <div class="cart-modal" id="cartModal">
+        <div class="cart-content">
+            <div class="cart-header">
+                <h2>Your Order</h2>
+                <button class="close-cart" onclick="toggleCart()">×</button>
+            </div>
+            <div id="cartItems">
+                <div class="empty-cart">
+                    <p>Your cart is empty</p>
+                    <p>Add some delicious items to get started!</p>
+                </div>
+            </div>
+            <div class="cart-total" id="cartTotal"></div>
+            <button class="checkout-btn" onclick="checkout()" style="display: none;" id="checkoutBtn">
+                Proceed to Checkout
+            </button>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Ocean Cafe</h3>
+                <p>Fresh coastal dining experience</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                </div>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <p><a href="#menu" style="color: var(--white-foam);">Menu</a></p>
+                <p><a href="#about" style="color: var(--white-foam);">About Us</a></p>
+                <p><a href="#location" style="color: var(--white-foam);">Location</a></p>
+            </div>
+            <div class="footer-section">
+                <h3>Contact Info</h3>
+                <p>123 Coastal Highway</p>
+                <p>Seaside, CA 93955</p>
+                <p>(831) 555-OCEAN</p>
+            </div>
+        </div>
+        <div style="margin-top: 2rem; padding-top: 2rem; border-top: 1px solid var(--ocean-blue);">
+            <p>&copy; 2025 Ocean Cafe. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
